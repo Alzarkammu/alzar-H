@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sunil — Portfolio</title>
+  <meta name="description" content="Portfolio of sunil — web developer, designer, and problem solver." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep night */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg),#071021);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 18px;
+      display:flex;justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#061424}
+    .nav{display:flex;gap:12px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
+    .nav a.cta{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021018}
+
+    main{display:grid;grid-template-columns:1fr;gap:28px}
+
+    /* hero */
+    .hero{display:flex;gap:28px;align-items:center;background:var(--glass);padding:22px;border-radius:16px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .hero-left{flex:1}
+    .eyebrow{color:var(--accent);font-weight:700;font-size:13px;margin-bottom:8px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:12px;margin-bottom:18px}
+    .hero-cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021018}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .hero-right{width:320px;min-width:220px}
+    .card{background:linear-gradient(180deg,var(--card),#071226);padding:14px;border-radius:12px;border:1px solid var(--glass-2)}
+    .avatar{width:100%;height:220px;border-radius:8px;background:linear-gradient(180deg,#123,#024);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+
+    /* grid sections */
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+    section{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px;border:1px solid var(--glass-2)}
+    h2{margin:0 0 12px 0}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:700px){.projects{grid-template-columns:1fr}}
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:600}
+
+    .contact-form{display:grid;gap:10px}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:600px){h1{font-size:22px}.logo{width:40px;height:40px}}
+
+    /* helper */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">YK</div>
+        <div>
+          <div style="font-weight:800">sunil</div>
+          <div class="muted" style="font-size:12px">Web Developer • UI Designer</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="cta btn btn-primary">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">Hello — I build things</div>
+          <h1>I'm <span style="color:var(--accent)">sunil</span>, a frontend developer who loves clean UI and fast experiences.</h1>
+          <p class="lead">I design and build accessible web apps and websites. I focus on performance, maintainability and delightful user experiences.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Hire me</a>
+            <a class="btn btn-ghost" href="#projects">See work</a>
+          </div>
+        </div>
+        <aside class="hero-right">
+          <div class="card">
+            <div class="avatar">Add your photo here</div>
+            <div style="margin-top:12px">
+              <div style="font-weight:700">Available for freelance</div>
+              <div class="muted" style="font-size:13px">Open to remote work · Based in India</div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+              <div class="muted">Email</div>
+              <div>youremail@example.com</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="grid-2">
+        <div>
+          <section id="projects">
+            <h2>Selected projects</h2>
+            <div class="projects">
+              <article class="project">
+                <img src="https://via.placeholder.com/600x400.png?text=Project+1" alt="Project 1 screenshot">
+                <div style="font-weight:700">Project One</div>
+                <div class="muted" style="font-size:13px">A short summary of the project and your role. What technologies you used and the impact (numbers) if available.</div>
+                <div style="margin-top:8px" class="tags">
+                  <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Design</span>
+                </div>
+              </article>
+
+              <article class="project">
+                <img src="https://via.placeholder.com/600x400.png?text=Project+2" alt="Project 2 screenshot">
+                <div style="font-weight:700">Project Two</div>
+                <div class="muted" style="font-size:13px">Brief description — what problem it solved and the outcome.</div>
+                <div style="margin-top:8px" class="tags">
+                  <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Accessibility</span>
+                </div>
+              </article>
+
+              <article class="project">
+                <img src="https://via.placeholder.com/600x400.png?text=Project+3" alt="Project 3 screenshot">
+                <div style="font-weight:700">Project Three</div>
+                <div class="muted" style="font-size:13px">A one-line sentence describing your work and impact.</div>
+                <div style="margin-top:8px" class="tags">
+                  <span class="tag">Vue</span><span class="tag">Firebase</span>
+                </div>
+              </article>
+
+              <article class="project">
+                <img src="https://via.placeholder.com/600x400.png?text=Project+4" alt="Project 4 screenshot">
+                <div style="font-weight:700">Project Four</div>
+                <div class="muted" style="font-size:13px">Short description and result.</div>
+                <div style="margin-top:8px" class="tags">
+                  <span class="tag">Shopify</span><span class="tag">Liquid</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="skills" style="margin-top:16px">
+            <h2>Skills & tools</h2>
+            <div class="skills">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">React</div>
+              <div class="skill">Next.js</div>
+              <div class="skill">Figma</div>
+              <div class="skill">Node.js</div>
+            </div>
+          </section>
+
+        </div>
+
+        <aside>
+          <section id="about" class="card" style="margin-bottom:12px">
+            <h2>About me</h2>
+            <p class="muted">I’m a frontend-focused developer with X years of experience building web apps and sites. I enjoy working on performance, accessible UI, and maintainable codebases. Outside of work I like music, running, and learning new tools.</p>
+            <div style="margin-top:12px">
+              <div style="font-weight:700">Education</div>
+              <div class="muted" style="font-size:13px">B.Sc. Computer Science — Your University</div>
+            </div>
+          </section>
+
+          <section id="contact">
+            <h2>Contact</h2>
+            <form class="contact-form" onsubmit="onContact(event)">
+              <input id="name" placeholder="Your name" required />
+              <input id="email" type="email" placeholder="you@example.com" required />
+              <textarea id="message" placeholder="How can I help?" required></textarea>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <a class="btn btn-ghost" href="mailto:youremail@example.com">Email directly</a>
+              </div>
+            </form>
+          </section>
+
+          <section style="margin-top:12px" class="card">
+            <h3 style="margin:0 0 8px 0">Quick links</h3>
+            <div class="row" style="flex-direction:column;align-items:flex-start">
+              <a class="muted" href="#projects">Projects</a>
+              <a class="muted" href="#skills">Skills</a>
+              <a class="muted" href="#contact">Contact</a>
+              <a class="muted" href="#" onclick="downloadResume()">Download resume</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        Built with ❤️ — <span class="muted">sunil • © <span id="year"></span></span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // small helpers — replace or extend as you like
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function onContact(e){
+      e.preventDefault();
+      const name = document.getElementById('sunil').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      // Basic client-side validation
+      if(!name || !email || !message){
+        alert('Please fill all fields');
+        return;
+      }
+      // Open user's email client with prefilled values — simple approach that works without a backend
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:youremail@example.com?subject=' + subject + '&body=' + body;
+    }
+
+    function downloadResume(){
+      // Replace the URL with the path to the resume you host.
+      const url = 'resume.pdf';
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sunil-Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
+</body>
+</html>
